@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>House Cleaning Bill Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261126-1" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body class="auth-pending">
+    <div class="page-shell">
+      <div class="admin-topbar">
+        <span>HouseReFix Admin</span>
+        <button id="logoutBtn" type="button">Sign out</button>
+      </div>
+      <header class="hero">
+        <div class="hero-content">
+          <img src="logo.png?v=20261109-2" alt="HomeReFix logo" class="hero-logo" />
+          <div>
+            <p class="eyebrow">House Cleaning Services</p>
+            <h1>Customer Bill Builder</h1>
+            <p class="subtext">Enter customer details, select services, and generate the bill instantly.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="saved-bills-card card" aria-labelledby="savedBillsTitle">
+        <div class="saved-bills-heading">
+          <div>
+            <h2 id="savedBillsTitle">Saved Bills</h2>
+            <p id="savedBillsStatus" class="saved-bills-status" role="status">Loading saved bills…</p>
+          </div>
+          <button id="refreshBillsBtn" class="secondary" type="button">Refresh</button>
+        </div>
+        <div id="savedBillsList" class="saved-bills-list"></div>
+      </section>
+
+      <main class="checkout-layout">
+        <section class="left-panel">
+          <div class="card">
+            <h2>Customer Details</h2>
+            <div class="form-grid">
+              <label>
+                Customer Name
+                <input id="customerName" type="text" placeholder="Enter customer name" />
+              </label>
+              <label>
+                Customer Phone Number
+                <input id="mobileNumber" type="tel" placeholder="Enter phone number" />
+              </label>
+              <label class="full-width">
+                Area / Location
+                <textarea id="areaLocation" rows="3" placeholder="Enter area or location"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Select Services</h2>
+            <div id="serviceList" class="service-list"></div>
+          </div>
+        </section>
+
+        <aside class="right-panel">
+          <div class="summary-card">
+            <h2>Price Summary</h2>
+
+            <div class="summary-row">
+              <span>Customer</span>
+              <strong id="summaryCustomer">—</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Phone</span>
+              <strong id="summaryMobile">—</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Area / Location</span>
+              <strong id="summaryLocation">—</strong>
+            </div>
+
+            <div class="summary-section">
+              <h3>Cart Items</h3>
+              <div id="selectedServices" class="selected-services"></div>
+            </div>
+
+            <div class="price-box">
+              <label class="discount-input">
+                <span>Discount (₹)</span>
+                <input id="discountInput" type="number" min="0" step="1" placeholder="Enter discount" />
+              </label>
+              <div class="price-row"><span>Total Amount</span><strong id="totalAmount">₹0</strong></div>
+              <div id="discountRow" class="price-row hidden"><span>Discount</span><strong id="discountAmount">₹0</strong></div>
+              <div class="price-row total"><span>Final Amount</span><strong id="finalAmount">₹0</strong></div>
+            </div>
+
+            <div class="invoice-box">
+              <div class="invoice-row"><span>Invoice Number</span><strong id="invoiceNumber">—</strong></div>
+              <div class="invoice-row"><span>Date</span><strong id="invoiceDate">—</strong></div>
+            </div>
+
+            <div id="invoicePreview" class="invoice-preview-card">
+              <div class="invoice-preview-header">
+                <div class="invoice-preview-brand-wrap">
+                  <img src="logo.png?v=20261109-2" alt="HomeReFix logo" class="invoice-logo" />
+                  <div>
+                    <div class="invoice-brand">HomeReFix</div>
+                    <div class="invoice-subtitle">Cleaning Services</div>
+                  </div>
+                </div>
+                <div class="invoice-badge">Invoice</div>
+              </div>
+
+              <div class="invoice-meta">
+                <div class="invoice-meta-block">
+                  <div class="invoice-label">Customer</div>
+                  <div id="invoiceCustomerPreview" class="invoice-value">—</div>
+                  <div class="invoice-label">Phone</div>
+                  <div id="invoicePhonePreview" class="invoice-value">—</div>
+                  <div class="invoice-label">Location</div>
+                  <div id="invoiceLocationPreview" class="invoice-value">—</div>
+                </div>
+                <div class="invoice-meta-block right">
+                  <div class="invoice-label">Invoice No</div>
+                  <div id="invoiceNoPreview" class="invoice-value">—</div>
+                  <div class="invoice-label">Date</div>
+                  <div id="invoiceDatePreview" class="invoice-value">—</div>
+                </div>
+              </div>
+
+              <div class="invoice-table">
+                <div class="invoice-table-head">
+                  <span>S.No</span>
+                  <span>Service</span>
+                  <span>Amount</span>
+                </div>
+                <div id="invoiceItemsPreview" class="invoice-table-body"></div>
+              </div>
+
+              <div class="invoice-total-box">
+                <div class="invoice-total-row"><span>Total</span><strong id="invoiceTotalPreview">₹0</strong></div>
+                <div class="invoice-total-row"><span>Discount</span><strong id="invoiceDiscountPreview">₹0</strong></div>
+                <div class="invoice-total-row final"><span>Final Amount</span><strong id="invoiceFinalPreview">₹0</strong></div>
+              </div>
+
+              <footer class="invoice-footer">
+                <strong>SHANKARAIAH</strong>
+                <span>9492507909</span>
+              </footer>
+            </div>
+
+            <div class="button-group">
+              <button id="generateBillBtn" class="primary">Generate Bill</button>
+              <button id="saveBillBtn" class="secondary" type="button">Save Bill</button>
+              <button id="newBillBtn" class="secondary" type="button">New Bill</button>
+              <button id="downloadPdfBtn" class="secondary">Download PDF</button>
+              <button id="printBillBtn" class="secondary">Print Bill</button>
+            </div>
+            <p id="billActionStatus" class="bill-action-status" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="auth-guard.js"></script>
+  </body>
+</html>

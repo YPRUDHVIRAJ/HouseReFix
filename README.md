@@ -2,24 +2,16 @@
 
 A responsive React and TypeScript website for HouseReFix cleaning services in Madanapalle. The booking form opens WhatsApp with the customer's booking details prefilled to the HouseReFix business number.
 
-## Cleaning service pages
-
-Select **Our services** in the site navigation to browse the service directory. Each service has its own page under `/services/`, with details and a booking link that preselects that service in the booking form. The `/services` directory and service routes are rewritten to the Vite app entry point by Vercel so direct visits and page refreshes work.
-
-## Recent work videos
-
-The homepage **Videos** section presents recent cleaning-work clips in a horizontally scrollable flex gallery. Videos are user-initiated and use `preload="none"` so they do not download until a visitor chooses to play them. Keep optimized MP4s in `public/ads video/`; preserve large camera originals outside `public` so they are not included in website deployments. The section also links to the HouseReFix Instagram page.
-
 ## Local development
 
-For the frontend only:
+For local development:
 
 ```sh
 npm install
 npm run dev
 ```
 
-The booking form collects a name, phone number, service, area/locality, preferred date and time, and optional service details. Submitting opens WhatsApp to HouseReFix at `+91 9492507909` with those details in a draft message; the visitor must tap **Send** in WhatsApp to deliver it. Visitors can also call or message the number directly. The homepage includes FAQs about service areas, scope, preparation, booking, pricing, and payment. No SMS API key or backend is required. The WhatsApp number is configured in `src/App.tsx`.
+When a visitor submits the form, WhatsApp opens to HouseReFix at `+91 9492507909` with the name, contact details, chosen service, date, and notes in a draft message. The visitor must tap **Send** in WhatsApp to deliver it. No SMS API key or backend is required. The number is configured in the `wa.me` link in `src/App.tsx`.
 
 ## Checks
 
@@ -27,6 +19,33 @@ The booking form collects a name, phone number, service, area/locality, preferre
 npm run lint
 npm run build
 ```
+
+## Admin login
+
+The admin login is verified by server-side Vercel Functions; credentials are never bundled into the frontend. Before using it locally or deploying:
+
+1. Generate a password hash in an interactive terminal with `node scripts/hash-admin-password.mjs`. Choose a unique password with at least 12 characters; the script does not display or save the password.
+2. Set these environment variables in `.env.local` for local development and in the Vercel project settings for deployment:
+   - `ADMIN_USERNAME` — the admin username.
+   - `ADMIN_PASSWORD_HASH` — the complete value printed by the hash command.
+   - `ADMIN_SESSION_SECRET` — a random secret of at least 32 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`.
+3. Restart the local dev server or redeploy after changing environment variables.
+
+The login uses an HTTP-only, same-site session cookie that expires after eight hours. Successful sign-in opens `admin billing page/index.html`; the page checks the server session before showing its billing UI and includes a sign-out action. The build copies this folder into `dist`.
+
+Do not put credentials in source code or commit `.env.local`. The billing calculator runs in the browser; saved bill records are stored in Neon after the database is configured. Its page-level session check is a UI gate, while all bill data operations are authorized by the server.
+
+For production, also configure platform-level rate limiting for `POST /api/admin/login`; serverless instances do not share in-memory rate-limit state.
+
+## Saved bills
+
+Saved bills use Neon Postgres so they persist across browsers and devices. To enable saving:
+
+1. Create a Neon Postgres project and set its connection string as `DATABASE_URL` in local `.env.local` and in Vercel's environment variables. Do not share the connection string in chat or commit it.
+2. Run [`db/schema.sql`](./db/schema.sql) once in the Neon SQL editor.
+3. Restart local development or redeploy Vercel.
+
+The admin API requires the signed-in session for listing, creating, editing, and permanently deleting bills. Delete requires confirmation and cannot be undone.
 
 ## Deploy to Vercel and connect houserefix.in
 
