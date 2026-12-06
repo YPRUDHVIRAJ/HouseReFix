@@ -148,7 +148,7 @@ function App() {
           <div className="reviews-layout">
             <div className="google-summary">
               <div className="google-brand"><span className="google-g" aria-hidden="true">G</span><span>Google Reviews</span></div>
-              <div className="google-total">9 <span>Google Reviews</span></div>
+              <div className="google-total">100+ <span>Google Reviews</span></div>
               <div className="google-stars" role="img" aria-label="Five stars">★★★★★</div>
               <p>See what our customers have to say about their HouseReFix cleaning experience.</p>
               <a className="reviews-link" href="https://maps.app.goo.gl/39FYJU8vivQg23fYA" target="_blank" rel="noreferrer">Read All Reviews on Google <span aria-hidden="true">↗</span></a>
@@ -204,7 +204,7 @@ function App() {
           </form>
         </section>
       </main>
-      <footer className="site-footer"><a className="brand footer-brand" href="#home" aria-label="HouseRefix home"><img className="brand-logo" src="/1logo.png" alt="HouseRefix" /></a><span>Professional Cleaning Services in Madanapalle</span><a href="#booking">Book a cleaning ↗</a><small>© 2026 HouseReFix · B K Palle, Munneppa Colony, Madanapalle, Andhra Pradesh 517325</small></footer>
+      <footer className="site-footer"><a className="brand footer-brand" href="#home" aria-label="HouseRefix home"><img className="brand-logo" src="/1logo.png" alt="HouseRefix" /></a><span>Professional Cleaning Services in Madanapalle</span><a href="#booking">Book a cleaning ↗</a><small>© 2027 HouseReFix · B K Palle, Munneppa Colony, Madanapalle, Andhra Pradesh 517325 - Y SHANKARAIAH</small></footer>
       </div>
       {loginOpen && <div className="login-overlay" onMouseDown={(event) => {
         if (event.target === event.currentTarget && !loginPending) {
