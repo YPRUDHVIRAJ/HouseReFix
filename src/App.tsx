@@ -9,6 +9,7 @@ function App() {
   const [loginOpen, setLoginOpen] = useState(false)
   const [loginError, setLoginError] = useState('')
   const [loginPending, setLoginPending] = useState(false)
+  const [showAdminPassword, setShowAdminPassword] = useState(false)
   const services = [
     { icon: '⌂', title: 'House Cleaning', description: 'Give your entire home a fresh and thorough clean.', image: '/Housecleaning.jpg' },
     { icon: '▤', title: 'Bathroom Cleaning', description: 'Deep cleaning for bathrooms, toilets, tiles, floors, and hard-to-clean areas.', image: '/Bathroomcleaning.jpg' },
@@ -28,7 +29,10 @@ function App() {
   useEffect(() => {
     if (!loginOpen) return
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !loginPending) setLoginOpen(false)
+      if (event.key === 'Escape' && !loginPending) {
+        setLoginOpen(false)
+        setShowAdminPassword(false)
+      }
     }
     window.addEventListener('keydown', handleEscape)
     return () => window.removeEventListener('keydown', handleEscape)
@@ -95,6 +99,7 @@ function App() {
         <div className="header-actions">
           <button className="header-login" type="button" onClick={() => {
             setLoginError('')
+            setShowAdminPassword(false)
             setLoginOpen(true)
           }}>
             Admin
@@ -201,15 +206,36 @@ function App() {
       </main>
       <footer className="site-footer"><a className="brand footer-brand" href="#home" aria-label="HouseRefix home"><img className="brand-logo" src="/1logo.png" alt="HouseRefix" /></a><span>Professional Cleaning Services in Madanapalle</span><a href="#booking">Book a cleaning ↗</a><small>© 2026 HouseReFix · B K Palle, Munneppa Colony, Madanapalle, Andhra Pradesh 517325</small></footer>
       </div>
-      {loginOpen && <div className="login-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget && !loginPending) setLoginOpen(false) }}>
+      {loginOpen && <div className="login-overlay" onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !loginPending) {
+          setLoginOpen(false)
+          setShowAdminPassword(false)
+        }
+      }}>
         <section className="login-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
-          <button className="login-close" type="button" aria-label="Close admin login" onClick={() => setLoginOpen(false)} disabled={loginPending}>×</button>
+          <button className="login-close" type="button" aria-label="Close admin login" onClick={() => {
+            setLoginOpen(false)
+            setShowAdminPassword(false)
+          }} disabled={loginPending}>×</button>
           <div className="eyebrow">HOUSEREFIX ADMIN</div>
           <h2 id="admin-login-title">Admin login</h2>
           <p className="login-description">Sign in to your HouseReFix admin account.</p>
           <form className="admin-login-form" onSubmit={handleAdminLogin}>
             <label>Username<input name="username" type="text" autoComplete="username" autoFocus required maxLength={100} /></label>
-            <label>Password<input name="password" type="password" autoComplete="current-password" required maxLength={256} /></label>
+            <label htmlFor="admin-password">Password</label>
+            <div className="admin-password-field">
+              <input id="admin-password" name="password" type={showAdminPassword ? 'text' : 'password'} autoComplete="current-password" required maxLength={256} />
+              <button
+                className="password-visibility"
+                type="button"
+                aria-label={showAdminPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showAdminPassword}
+                onClick={() => setShowAdminPassword((visible) => !visible)}
+                disabled={loginPending}
+              >
+                {showAdminPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
             {loginError && <p className="login-error" role="alert">{loginError}</p>}
             <button className="button button-primary login-submit" type="submit" disabled={loginPending}>
               {loginPending ? 'Signing in…' : 'Sign in'}

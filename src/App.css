@@ -3,17 +3,17 @@
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #f3f1e9;
-  background: #0b0d0b;
+  background: #171717;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --ink: #f3f1e9;
   --muted: #b1b7b0;
-  --green: #114433;
-  --green-dark: #0b3024;
-  --gold: #c5a24e;
-  --paper: #151915;
-  --line: #303830;
+  --green: #39c95a;
+  --green-dark: #171717;
+  --gold: #39c95a;
+  --paper: #202020;
+  --line: #393939;
 }
 
 * { box-sizing: border-box; }
@@ -293,6 +293,11 @@ h1 em, h2 em { color: #d2b15d; }
 .admin-login-form label { display: grid; gap: 7px; color: #d3d8d1; font-size: 11px; font-weight: 600; }
 .admin-login-form input { width: 100%; padding: 12px; border: 1px solid #394239; border-radius: 2px; color: #f3f1e9; background: #0b0d0b; font-size: 13px; }
 .admin-login-form input:focus { border-color: var(--gold); outline: 2px solid #c5a24e55; }
+.admin-password-field { position: relative; }
+.admin-password-field input { padding-right: 60px; }
+.password-visibility { position: absolute; top: 50%; right: 9px; transform: translateY(-50%); padding: 5px; border: 0; color: #d4b65f; background: transparent; cursor: pointer; font-size: 11px; font-weight: 600; }
+.password-visibility:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.password-visibility:disabled { cursor: wait; opacity: .7; }
 .login-error { margin: 0; color: #ff9a87; font-size: 12px; line-height: 1.5; }
 .login-submit { width: 100%; margin-top: 4px; }
 .login-submit:disabled, .login-close:disabled { cursor: wait; opacity: .7; }
@@ -307,3 +312,52 @@ h1 em, h2 em { color: #d2b15d; }
   .recent-reviews { min-height: 270px; padding: 22px; }
   .reviews-empty { min-height: 190px; padding: 18px 8px; }
 }
+
+.site-shell,
+.site-header,
+.hero-section,
+.promise-section,
+.reviews-section { background: #171717; }
+.intro-screen,
+.site-footer { background: #171717; }
+.service-section,
+.image-note,
+.booking-form,
+.recent-reviews,
+.login-dialog { background: #202020; }
+.booking-section { background: #171717; }
+.site-header nav a:hover,
+.text-link:hover,
+.site-footer a:hover,
+.eyebrow,
+.service-item a,
+.owner-details a,
+.owner-label,
+.recent-heading > span,
+.hero-bottom b,
+.header-cta,
+.header-cta:hover,
+.password-visibility { color: #39c95a; }
+.header-cta,
+.reviews-link { border-color: #39c95a; }
+.header-cta:hover,
+.reviews-link:hover { background: #202020; }
+.header-login { border-color: #39c95a; }
+.header-login:hover { border-color: #39c95a; background: #202020; }
+h1 em,
+h2 em { color: #39c95a; }
+.button-primary { background: #39c95a; color: #171717; }
+.button-primary:hover { background: #2fa94b; }
+.note-sparkle { background: #39c95a; color: #171717; }
+.service-icon,
+.promise-copy li span,
+.form-success > span { background: #26352a; color: #39c95a; }
+.google-summary { border-color: #39c95a; background: #202020; }
+.google-stars,
+.empty-stars { color: #39c95a; }
+.reviews-link { color: #39c95a; }
+.login-dialog { border-color: #393939; }
+.admin-login-form input:focus,
+.password-visibility:focus-visible { border-color: #39c95a; outline-color: #39c95a; }
+.form-error,
+.login-error { color: #fff; background: #a31c1b; padding: 8px 10px; }

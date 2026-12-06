@@ -665,28 +665,28 @@ button:active {
 }
 
 :root {
-  --bg: #0b0d0b;
-  --card: #151915;
-  --accent: #114433;
-  --accent-2: #c5a24e;
+  --bg: #171717;
+  --card: #202020;
+  --accent: #39c95a;
+  --accent-2: #39c95a;
   --text: #f3f1e9;
   --muted: #b1b7b0;
-  --border: #303830;
+  --border: #393939;
 }
 
 body {
-  background: #0b0d0b;
+  background: #171717;
   color: var(--text);
 }
 
 .hero {
-  border: 1px solid #c5a24e70;
-  background: linear-gradient(120deg, #10271c, #0b0d0b);
+  border: 1px solid #39c95a70;
+  background: linear-gradient(120deg, #202020, #171717);
   box-shadow: 0 12px 30px #0006;
 }
 
 .hero .eyebrow {
-  color: #e5c776;
+  color: #39c95a;
 }
 
 .subtext {
@@ -718,7 +718,7 @@ textarea,
 select {
   border-color: #465047;
   color: var(--text);
-  background: #0d100e;
+  background: #171717;
   color-scheme: dark;
 }
 
@@ -729,12 +729,12 @@ textarea::placeholder {
 
 .service-card {
   border-color: var(--border);
-  background: #111511;
+  background: #202020;
 }
 
 .service-price,
 .price-row.total {
-  color: #e5c776;
+  color: #39c95a;
 }
 
 .service-description,
@@ -744,23 +744,23 @@ textarea::placeholder {
 
 .add-cart-btn {
   border-color: var(--accent-2);
-  color: #e5c776;
-  background: #3a311d;
+  color: #39c95a;
+  background: #26352a;
 }
 
 .add-cart-btn:hover {
-  background: #4a3e22;
+  background: #304337;
 }
 
 .qty-btn,
 .admin-topbar button {
   border: 1px solid #465047;
-  color: #e5c776;
-  background: #151915;
+  color: #39c95a;
+  background: #202020;
 }
 
 .qty-btn:hover {
-  background: #1b3829;
+  background: #26352a;
 }
 
 .summary-row,
@@ -772,46 +772,48 @@ textarea::placeholder {
 .price-box,
 .invoice-box {
   border: 1px solid var(--border);
-  background: #0d100e;
+  background: #171717;
 }
 
 .remove-service-btn {
-  border-color: #784b3d;
-  color: #ffc0aa;
-  background: #2b1915;
+  border-color: #a31c1b;
+  color: white;
+  background: #a31c1b;
 }
 
 .primary {
-  background: #114433;
+  background: #39c95a;
+  color: #171717;
 }
 
 .secondary {
-  border: 1px solid #c5a24e;
-  color: #e5c776;
-  background: #3a311d;
+  border: 1px solid #39c95a;
+  color: #39c95a;
+  background: #26352a;
 }
 
 .secondary:hover {
-  background: #4a3e22;
+  background: #304337;
 }
 
 .invoice-preview-card {
-  border-color: #d8c895;
-  background: linear-gradient(135deg, #fff 0%, #fbfaf5 100%);
+  border-color: #39c95a;
+  background: linear-gradient(135deg, #fff 0%, #f7fff8 100%);
 }
 
 .invoice-preview-header {
-  border-color: #114433;
+  border-color: #39c95a;
 }
 
 .invoice-brand,
 .invoice-total-row.final {
-  color: #114433;
+  color: #171717;
 }
 
 .invoice-badge,
 .invoice-table-head {
-  background: #114433;
+  background: #39c95a;
+  color: #171717;
 }
 
 .saved-bills-card {
@@ -851,7 +853,7 @@ textarea::placeholder {
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #111511;
+  background: #202020;
 }
 
 .saved-bill-info {
@@ -861,7 +863,7 @@ textarea::placeholder {
 }
 
 .saved-bill-info strong {
-  color: #e5c776;
+  color: #39c95a;
 }
 
 .saved-bill-info span {
@@ -882,9 +884,9 @@ textarea::placeholder {
 }
 
 .saved-bill-actions .danger {
-  border: 1px solid #784b3d;
-  color: #ffc0aa;
-  background: #2b1915;
+  border: 1px solid #a31c1b;
+  color: white;
+  background: #a31c1b;
 }
 
 .bill-action-status {
@@ -944,7 +946,7 @@ textarea::placeholder {
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background: #0b0d0b;
+  background: #171717;
 }
 
 h1,
@@ -956,14 +958,14 @@ h3 {
 }
 
 .hero {
-  border: 1px solid #c5a24e70;
+  border: 1px solid #39c95a70;
   border-radius: 3px;
-  background: #0b0d0b;
+  background: #171717;
   box-shadow: none;
 }
 
 .hero .eyebrow {
-  color: #dfbd68;
+  color: #39c95a;
 }
 
 .hero h1 {
