@@ -20,12 +20,29 @@ export default defineConfig(({ mode }) => {
         server.middlewares.use('/api/admin/bills', handleAdminBills)
       },
     }, {
+      name: 'customer-app-base-path',
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url === '/customer') {
+            res.writeHead(308, { Location: '/customer/' })
+            res.end()
+            return
+          }
+          next()
+        })
+      },
+    }, {
       name: 'admin-billing-page-assets',
       apply: 'build',
       closeBundle() {
         cpSync(
           resolve(process.cwd(), 'admin billing page'),
           resolve(process.cwd(), 'dist', 'admin billing page'),
+          { recursive: true },
+        )
+        cpSync(
+          resolve(process.cwd(), 'HouseReFix app', 'dist'),
+          resolve(process.cwd(), 'dist', 'customer'),
           { recursive: true },
         )
       },

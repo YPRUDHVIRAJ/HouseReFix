@@ -97,6 +97,7 @@ function App() {
           <a href="#booking">Get in touch</a>
         </nav>
         <div className="header-actions">
+          <a className="header-login" href="/customer/">Customer Login</a>
           <button className="header-login" type="button" onClick={() => {
             setLoginError('')
             setShowAdminPassword(false)

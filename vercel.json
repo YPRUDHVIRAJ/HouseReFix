@@ -1,4 +1,8 @@
 {
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/customer", "destination": "/customer/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/services", "destination": "/index.html" },
     { "source": "/services/:path*", "destination": "/index.html" }

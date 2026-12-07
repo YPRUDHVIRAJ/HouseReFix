@@ -229,6 +229,11 @@ h1 em, h2 em { color: var(--royal-blue); font-weight: 500; }
   .site-footer { grid-template-columns: 1fr auto; gap: 17px; padding: 23px 21px; }
   .site-footer > small { grid-column: 1 / -1; }
 }
+@media (max-width: 430px) {
+  .site-header { padding-inline: 16px; }
+  .site-header .brand-logo { width: min(105px, 30vw); }
+  .header-cta { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }

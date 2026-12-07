@@ -20,6 +20,12 @@ npm run lint
 npm run build
 ```
 
+## Customer login
+
+The **Customer Login** button opens the HouseReFix customer app at `/customer/`. The website build exports the Expo app and includes it in the site's `dist/customer` directory. The web app's static pages are served at clean URLs such as `/customer/login`.
+
+For real customer accounts and bookings, configure `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, and `EXPO_PUBLIC_OWNER_WHATSAPP` in local `.env.local` and in the Vercel project environment. Without Supabase configuration, the app only offers browse and preview modes; preview accounts do not create real bookings.
+
 ## Admin login
 
 The admin login is verified by server-side Vercel Functions; credentials are never bundled into the frontend. Before using it locally or deploying:
@@ -49,7 +55,7 @@ The admin API requires the signed-in session for listing, creating, editing, and
 
 ## Deploy to Vercel and connect houserefix.in
 
-1. Push this project to a GitHub repository and import that repository in Vercel. The Vite defaults are `npm run build` and `dist` as the output directory.
+1. Push this project to a GitHub repository and import that repository in Vercel. Use `npm run build` as the build command and `dist` as the output directory. The build also exports the customer app to `/customer/`.
 2. Deploy once to get a working Vercel URL.
 3. In Vercel, open the project settings, add `houserefix.in` and `www.houserefix.in` under Domains, and follow the DNS records Vercel displays.
 4. At the domain registrar where `houserefix.in` was purchased, add those exact DNS records. Avoid replacing existing mail-related MX/TXT records unless you intend to change email service.
